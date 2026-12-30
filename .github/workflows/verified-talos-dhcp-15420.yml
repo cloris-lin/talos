@@ -1,0 +1,95 @@
+name: Talos DHCP checks 17228d45
+on:
+  push:
+    branches:
+      - verify/talos-15420-17228d45
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'cloris-lin/talos'
+    name: Verify and publish both signed commits
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 03abf771403bd4a166e42c327610efc5c32d5c97
+          fetch-depth: 3
+      - name: Verify signatures and match source trees before updating the branch
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          echo 'LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4c0ZOQkdzMU5Ed0JFQURGN0hLV1AvbllYdHc2N0VSMnQvU25OR2VsdjRZT2t2T2dOUGhMWGFSZWFLdjIKQlYwVDMxZUVQNUNhVkVVaGhGR0F3d0hRNjk0eGxYT1hzY0RhaTRXRFdEWHBqS2pyb2lxd25xZ0R0aDRsCmxLaENLMlltNThjNlBpa0ZWc25OV05KR0J4SHF0SGwxanZuNmZWVEpqNDVTaUlKMXZwZ1RxOHNZd2RuVgoySmZJN3lyR3N2bityKytOUjdFNHgxVU5hQWl4ODZkV3J4eExaSk1Gd3M2L0ROeTRpemVYU21yY0x2OVoKNUdXMENHT3hZQmJXOUhCRy8vdXlJRnkvVzFHNS95QzlVWVVuZU0rZ3FHTlFnOXJEaTJnMnBYOFB5NXJvCitiaGZXaWVmV0x2UklxTlhuVTRqTy8rN1pwMEs2VnBoZThuR3VnV0pLd3ZRdHNBV2NQOHRsQ0h2TUFNSApwWkZZZFY1WDlPSTVmaDJ2ejZ0bnFsb1V3bk9hcGEwZkIxNW5PRnJhMjc2YjB2cjBzVThueGVQTEpZbHgKdEc2Mk8xbytzK0doaDNCajQ1bml2bHF1OUhsSWJOa3ByRUFSN2twSlJvTFkvWXlsU0xZL0EvVmxLVHluCmN1dXFURVBvSWtBRWxoR2oxN3A4Q2grYXZKc1dVU3ZXQTlQdG5xRUhBR3pNTytKeWw5aDZkeWpkZTFubApLT04xUTRJZTAvL3FqYmRReSt6SC82MElvbnV4Wmk2V0R2ZWtiSHQ0S0VBakxxbWV0MzlQbnRvWGdXUWkKR0Z6L1oyNjhIYXlONEFybDViRkNmU2NZNDgrbEtNcnJuQ2M3bmZkYUF4QlRnMFp2NHdjdlBLcSs3djh3ClM2eGJtZWZQSzYxSjFhejJYTDdXKzU1NDhOcCtyazB1WTBLSkx3QVJBUUFCelRwRGJHOXlhWE1nVEdsdQpJRHd4TlRFME56a3dNRFVyWTJ4dmNtbHpMV3hwYmtCMWMyVnljeTV1YjNKbGNHeDVMbWRwZEdoMVlpNWoKYjIwK3dzSFJCQk1CQ2dDRkJZSnJOVFE4QXdzSkJ3a1FjRWhXd1JYdU5wNUZGQUFBQUFBQUhBQWdjMkZzCmRFQnViM1JoZEdsdmJuTXViM0JsYm5CbmNHcHpMbTl5WjkwSE1DbjRobXJVaXZDUzgxZ3hBQUJZYXZ3awo4Y1A4TGw1QUEzVG1lYk53QlJVS0NBNE1CQllBQWdFQ0dRRUNtd01DSGdFV0lRUjREaEdneW8wdjQ4ODUKRHpKd1NGYkJGZTQybmdBQTJGSVFBSXBOMXdKRFBUN2hZb2pvUVVhSTlDVUxaTHpPYUtxZWdTU1Q3TUVTCnI1b25iSEtUUnY5Z1NqaFhLeE1PS25FWkZvQ1p1YXFJdjJtRjNqZ3U4T1VtdGJDNTVrZmpWU1hvS3FKYQpReUpWSzNFMzdlOTE2Yi9NWUZJM3FpRnhBNHlSdjMzNzhxUXE2VlpmcDFUWTVWUFRuSXFJYU5lcHlscWQKOE4wazVzc0piTWg5NmJJR0pQNXpMdW1oUzFwSmlYUk03cFZYek1FWDZVS1FrWUhDYy9YYkZsVHd3UGYxClBYMWg0K0NSWHo3Z29vdmhzNHIzc1hDMHNySGRqZDE1d0w0di9FYkhJdUlwV3dFeFF4Y1FuQitBYU9UQQpFT1dlNlBydFZpMTY4RU9lMmJ3ZEtIYytSV21JMG5wQnVlMlVib2EwWmVrc2FmeFVPR3VvRnZiQUVDM2sKK0MyZDF0NDRRMmxXQ0w2UkdYZ25DdGttMG9BT2xXYm5jWkJiZy9raDJvMmtEWnEzRHpoYW1tVEZuYzdCCjdHZXluU2hpZVJwaWVCbVYvSnNFblBGc2VFNlpZUHlMalB1Smc5Um1lT1VjZ1kxTHNGbnRWdndnMmtYYQpiTDFNVnE3UTZ5OFA1VnRSMm96MVQ5UmZheEFRQndQTGc3ZHNpcU5NeGxMWWVCYmM3Nm4zbmoydlZiTDkKb0dEZkNhanJxVHhRbVNqMTkzN25DT0paQWxWcVZidVI4Q3V1dTd6SytPc2loZUFMZGFCQVNTNEJiaGh5CjBaSjQ2S2RWQXZYT2FhaWdPS1hnM2RLajg5KytkNW9KZC9vMjNscVVFbitSeXgwd3RyUGFkV1ZXT1g3SgpGc1dNQWIvQ0dyMXg1cVd5T2dLWDhrR0pWdndoVnVmMTFLUFdRRXkyckhuUgo9REw4TAotLS0tLUVORCBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCg==' | base64 -d | gpg --batch --import
+          first=$(echo 'dHJlZSAwOTUyYzBhMmU1NzQ4ODU1ODM0ZDBlZjE3OWU2ZTc3NzFmMTM3ZDIwCnBhcmVudCAwZTliN2JlZTc2N2NmN2IyNTRiZjMwZTA0MmIyNjRhOGVmODkyMjU3CmF1dGhvciBDbG9yaXMgTGluIDwxNTE0NzkwMDUrY2xvcmlzLWxpbkB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTg2NDU2MjYgKzA4MDAKY29tbWl0dGVyIENsb3JpcyBMaW4gPDE1MTQ3OTAwNStjbG9yaXMtbGluQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODY0ODg5MyArMDgwMApncGdzaWcgLS0tLS1CRUdJTiBQR1AgU0lHTkFUVVJFLS0tLS0KIAogd3NHNUJBQUJDZ0J0QllKck5UUTlDUkJ3U0ZiQkZlNDJua1VVQUFBQUFBQWNBQ0J6WVd4MFFHNXZkR0YwCiBhVzl1Y3k1dmNHVnVjR2R3YW5NdWIzSm5WUnM3KzNNNU5ldEdwS1BDYy8yZyt3UHJRS1pBYXlpWG1NUDIKIDdQdHVGbGNXSVFSNERoR2d5bzB2NDg4NUR6SndTRmJCRmU0Mm5nQUFwNklQL1JVdzduT2Rtb3lxK3J0TAogelVWbFhjT1pheDJPMSt5RlRCWGJFUWlXalV3RGE4NGRMbmhKNzU4S1BDekFKTmRUeEJlZUJvZXlKNFc1CiBYWmQyUFcxc001NEx4WWJtbVlOWnR6ZWJQdDAyalMwRzU2N2dhc2Z2NVFiUE9rckhWMzVZS3k4T3J1MWsKIC9yQ0d5aytOcVRkaEVGZnpWNFArT2V5QVNNWXJCQldtc1dvWlRXY3VRcktQbitjZmUzU0p4MGp4S2ptMwogTW15QWcweTMzR3lXWFhlUDQ0cExTZDNJYjNvNEh4ZDZkeDNFbzBkQTRTOHJXWStLNm1zQkVIb2VXWGxFCiB2dS9sUzl3UURpWmg1ZDFnS1ZkSGw3VTYrUFBVV0t0Z0wzY0p2Y1RSNXFLekhkdUgvT0JmYndJNVlOQUEKIDZiSGhHSklEc2kyWHBiZnJ2eUdyVFpPcjJ6WS9zcjBFMVVhZzlIZDkvOXF4UjVFbEh1OEVIaXhlcFQrMgogazdKNDVnYjVVUWlhZ2x6L2FhZTQ1M0w3MUt0TXZNUDlnbGV1dDJoa0lsU2ZFOGFSTFYwVUpXSEJXdkJOCiBlNEJSSk9iemhxWGxrc2RiY2tTdSsxU2I2V2VxWld3Z3FxY255eFp1cnM5OS9DMEV4V2JGazJ5UDNoSkQKIFR6dmMyVUVCNmFnZTVGVE9JR1NCYytMYjdYVjh3RVRCNklid3lSMmpYcnB5Qkd0d2dwc3RjR0o4MWtZaAogcmdLakRnOFNkOGlGb0VSTjc4clJSUlkvODRiK1hYc0xaUUQyWkVLeldWWFZCNTlCMzBPckd1SG9MR2pwCiBsdXplcUNWd0dZZHVVbjN6RU84UGsxbVRaS2poUjlxNVVoR3FrS2hFWDRZOEpyWmlwSFdBNkxUd1ZwbFoKIE5YZ2x6dlV5CiA9b2M5YgogLS0tLS1FTkQgUEdQIFNJR05BVFVSRS0tLS0tCgpmaXg6IGhvbm9yIERIQ1B2NCByZW5ld2FsIGFuZCByZWJpbmRpbmcgdGltZXJzCgpFeGVyY2lzZSBESENQdjQgcmVuZXdhbCBhbmQgcmViaW5kaW5nIGFnYWluc3Qgc2VydmVyLXByb3ZpZGVkIFQxIGFuZCBUMiB0aW1lcnMuCgpTaWduZWQtb2ZmLWJ5OiBDbG9yaXMgTGluIDwxNTE0NzkwMDUrY2xvcmlzLWxpbkB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+Cg==' | base64 -d | git hash-object -w -t commit --stdin)
+          last=$(echo 'dHJlZSBkMWI0NTY2NDQ1ZGUyM2FiMTQ5ODIwNmVlMmYyZDg1NTRjY2RlNWFlCnBhcmVudCAzOWFlOTUzZjM3MDI1MGQyNGYzODQ4ZDcwMmQzMGYzN2Q5ODdlOGU0CmF1dGhvciBDbG9yaXMgTGluIDwxNTE0NzkwMDUrY2xvcmlzLWxpbkB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTg2NDgxMjcgKzA4MDAKY29tbWl0dGVyIENsb3JpcyBMaW4gPDE1MTQ3OTAwNStjbG9yaXMtbGluQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODY0ODg5MyArMDgwMApncGdzaWcgLS0tLS1CRUdJTiBQR1AgU0lHTkFUVVJFLS0tLS0KIAogd3NHNUJBQUJDZ0J0QllKck5UUTlDUkJ3U0ZiQkZlNDJua1VVQUFBQUFBQWNBQ0J6WVd4MFFHNXZkR0YwCiBhVzl1Y3k1dmNHVnVjR2R3YW5NdWIzSm5mMWw3TnlvY0hzdy9lT1hKOHJscTRLVHZqMlhicXVKMW5HMjIKIFBINVREWndXSVFSNERoR2d5bzB2NDg4NUR6SndTRmJCRmU0Mm5nQUFWSUVQLzA1eFQ5Vk15dXEzRnBXaAogcXZwZFc2anNTeGdlYXcrQjZOZTBkMkFKcytIS0N1ZFFLZFVTTjZUZytBYXowMlZnN0tpYnJRWHJoMW93CiB5TG1hMUhNNHhlbFRyNCt6SHVHRjZUbDl2OW53RW1pOVJIUDhJd3pZejJlNC9DZmVmR21XSXlhb09rcmIKIEZZZzBERUh4ZFBVRXBUZGFyeWNDek9NWERBMHl2S0V2c09mMTV5WTdRaXdQS0x0eDV6NUdvdnlGM0t4YQogZjV2bGZLVUl3MGU2YVhBdkhTMUN1U0VIU0ZXbmpNVUdISU9paWlyckV5TFdQQlZubUZVTnplVGY1d0hBCiAxSEw3M1RtMmlCSmlDa1JzQVVhL05UUE9ZM2J5R3lZeVJpbzZ5VFFqLy9sMVNlL1BORjFtdE9vMUNWTmkKIE1CM0VFNUZKOG45RXkwSXh6NVVMbXZzSnlFeWM4elZGWERncEM5ZGlXWmtvUGxmay9BYldOOUx1TmxtSwogbWpINmozbVhibVRZTEJkOC9MeWlJN0RiQ2RGVnBOK05jcFpHVzF0bDVwSTFWYkxQUE1OdWhuL2tXWldUCiAxYVN3dEJoRGdOVllVMEFYMzBTb3RpdjBsWmJjOENTK2h0NUFzWm84bnhOZW9TOUVIU29ZQXQyb2JsekQKIEJldjF6cVorNHdCOVBOdTBDUW4rdXQ3N0hIMmU3S3hpb1FSa1J5RS94TloyaDZLNWlXTk1CVFhlZEZsUAogL29hazIrWXVuVG5pbWZ5aUxZVTYxcFRmTXJxQjBXT25lUGJEYWVtTUxlV2R0cU9Ya0hMdTV3dnd3cXh5CiA1V3g2N0pXaldnYUhWUEhFNlF6YUIzU0dycG5zSGdlUzNKL2RoQ1A3QmNhOTB6TXE2cVI1bTVqbzVnY0sKIGxVeGVCNTM3CiA9VXRGVAogLS0tLS1FTkQgUEdQIFNJR05BVFVSRS0tLS0tCgpmaXg6IHByZXNlcnZlIERIQ1B2NCBsZWFzZSBleHBpcnkgYWNyb3NzIHJlbmV3YWxzIGFuZCByZWJpbmRzCgpVc2UgdGhlIG5ldyBBQ0sncyBsaWZldGltZSBldmVuIGlmIGEgcHJldmlvdXNseSB0aW1lZCBsZWFzZSBsb3NlcyBpdHMKcmVuZXdhbCBhbmQgcmViaW5kaW5nIG9wdGlvbnMuIEtlZXAgdGhlIGV4aXN0aW5nIGRpc2NvdmVyeSBiZWhhdmlvciBmb3IKbGVhc2VzIHRoYXQgbmV2ZXIgc3VwcGxpZWQgdXNhYmxlIHRpbWVycy4KCkJvdW5kIGFkZHJlc3MgcmVhZGluZXNzIGFuZCBob3N0bmFtZSBldmVudCBjb2FsZXNjaW5nIGJ5IHRoZSBuZXh0CmRlYWRsaW5lIHNvIG5laXRoZXIgY2FuIGRlbGF5IHJlbW92YWwgb2YgZXhwaXJlZCBhZGRyZXNzZXMgYW5kIHJvdXRlcy4KQ292ZXIgcmVuZXdhbHMsIHJlYmluZHMsIHNob3J0IGxlYXNlcyBhbmQgaG9zdG5hbWUgY2hhbmdlcyB3aXRoIHRoZQpzaW11bGF0ZWQgREhDUCBzZXJ2ZXIuCgpTaWduZWQtb2ZmLWJ5OiBDbG9yaXMgTGluIDwxNTE0NzkwMDUrY2xvcmlzLWxpbkB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+Cg==' | base64 -d | git hash-object -w -t commit --stdin)
+          test "$first" = 39ae953f370250d24f3848d702d30f37d987e8e4
+          test "$last" = 17228d45ee61edf75e27804bd95e5c9f51a0c3a5
+          test "$(git rev-parse "$first^")" = "$(git rev-parse HEAD^^)"
+          test "$(git rev-parse "$last^")" = "$first"
+          test "$(git rev-parse "$first^{tree}")" = "$(git rev-parse HEAD^^{tree})"
+          test "$(git rev-parse "$last^{tree}")" = "$(git rev-parse HEAD^{tree})"
+          for commit in "$first" "$last"; do
+            git verify-commit "$commit"
+            test "$(git show -s --format=%GF "$commit")" = 780E11A0CA8D2FE3CF390F32704856C115EE369E
+            git show -s --format=%B "$commit" | grep -Fx 'Signed-off-by: Cloris Lin <151479005+cloris-lin@users.noreply.github.com>'
+          done
+          git diff --exit-code HEAD "$last" --
+          branch=refs/heads/fix/dhcpv4-renew-rebind-15420
+          git push --force-with-lease="$branch:03abf771403bd4a166e42c327610efc5c32d5c97" origin "$last:$branch"
+  check:
+    needs: publish
+    if: github.repository == 'cloris-lin/talos'
+    name: make ${{ matrix.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [fmt, docs, conformance, lint, unit-tests]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 17228d45ee61edf75e27804bd95e5c9f51a0c3a5
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check revision and set up builder
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "17228d45ee61edf75e27804bd95e5c9f51a0c3a5"
+          git log -1 --oneline
+          git switch -c local-dhcp-test
+          git branch --track main origin/main || git show-ref --verify refs/heads/main
+          df -h /
+          docker version
+          if [ "$TARGET" = conformance ]; then exit 0; fi
+          if [ "$TARGET" = unit-tests ]; then
+            docker buildx create --driver docker-container --name talos --buildkitd-flags '--allow-insecure-entitlement security.insecure' --use
+          else
+            docker buildx create --driver docker-container --name talos --use
+          fi
+          docker buildx inspect --bootstrap
+      - name: Run official target
+        id: run
+        env:
+          TARGET: ${{ matrix.target }}
+          PROGRESS: plain
+          UNITTEST_PARALLELISM: '3'
+        run: |
+          set -euo pipefail
+          if [ "$TARGET" = conformance ]; then
+            script -qec 'make conformance' /dev/null
+          else
+            make "$TARGET"
+          fi
+      - name: Check generated files
+        if: matrix.target == 'fmt' || matrix.target == 'docs'
+        run: |
+          git status --short
+          git diff --stat
+          git diff -- website/content/v1.16/reference/cli.md
+          test -z "$(git status --porcelain)"
