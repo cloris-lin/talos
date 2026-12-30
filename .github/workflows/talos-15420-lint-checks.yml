@@ -1,0 +1,100 @@
+name: Talos DHCP checks 782c5a0a
+on:
+  push:
+    branches:
+      - verify/talos-15420-782c5a0a
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'cloris-lin/talos'
+    name: Verify and publish the signed lint fix
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 17228d45ee61edf75e27804bd95e5c9f51a0c3a5
+          fetch-depth: 4
+      - name: Check the patch, signed tree and DCO before the fast-forward push
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 17228d45ee61edf75e27804bd95e5c9f51a0c3a5
+          export GNUPGHOME="$(mktemp -d)"
+          echo 'LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4c0ZOQkdzMU4zZ0JFQUR1VGtPVVJWOEtIeWdBVjFYWWdTY0NhcGJEVGZYN3pscXYzckNzbWg2UXRpYkQKREJYdFpMZzN2R0diTFdhL2NTeWlwaVV6eVFFNUUxUlJSR3B3Y2VZTGVwaU1RS3JTTjhEUEJGdlJaTUs0CmMwNjlTL1dsUWw5bFJDS0U2a2R2QlJ0ZlNyYm9PL0JoR1lWVXFHOElRd1ZyeHpXT0lFV0dNVklEeU9LaApRbUNxQWR6U29ONkRjd2ZzOEovVERJUElqWWdEbXgrbmhFeFpQZWdFMkpWdUpnR0xqV0x0QmFpV1A5NHQKSG90WWp0d0F4TWNac3BJMWZXbG5CTE1udUFWN255Y0t6ME1uN3V0T0tURlBpb2ZwVmY0OWxVanlJc05JCnRZdEJTRFFLYjB6RHhpdHFocXBEbEt3R21RM1NnL2NLL005M2ZuUVBHRFNhWU5Sc2xKMVJpaUg1VElHWApGZUE3SkJBTGxvbUtxVGlFcm13K1I5L0FhdzNOMWVSV0plSXg1Wm9TaHA2S0JJdHV4NlNJZUpaNFFiYWYKYUtoUXVYdmF2UlYwYW4xMUIrRmxWdkU1aFk0dUdScXZGb29DdHIrNE9HL3krbDRpWkl1L3NzcjNDL3VXClJJRlhTeFlDQTVNbGlCWGd6QlplK3ljU2xqZmFVb2RuMFJlOEdJaEpqU1FaVGkrYlExZXVoYk16OFNnNQpKREdzclErdDZ6UHU0cUpZTmljM0lNQ3N0aklHSGFjWGFMUHJ6bS9yeW5rbEJ4SS94STJ6dndRcGIzT0kKS2xMbHFNRlM3Q3gzSUlvMHQ5OTlWWlFBOWw4TER6Q3NEcitSZWdtK0NYNUFZOFRWQnJOdjVUck9ySVNPCm16dnVwaWxRNHpYdXVzTHUwRjZvamxWRG0weG5mN1N6eVBLRXRRQVJBUUFCelRwRGJHOXlhWE1nVEdsdQpJRHd4TlRFME56a3dNRFVyWTJ4dmNtbHpMV3hwYmtCMWMyVnljeTV1YjNKbGNHeDVMbWRwZEdoMVlpNWoKYjIwK3dzSFJCQk1CQ2dDRkJZSnJOVGQ0QXdzSkJ3a1EzSGUzd0hHdjNxVkZGQUFBQUFBQUhBQWdjMkZzCmRFQnViM1JoZEdsdmJuTXViM0JsYm5CbmNHcHpMbTl5WjBnQWZES2lIRTZqYmhzaGN6T0luV1V1Z1JVdgpQSkZiNnlSSW5RK29sRWpvQlJVS0NBNE1CQllBQWdFQ0dRRUNtd01DSGdFV0lRUmxra3oyNCtCTVkzTjEKZ0xIY2Q3ZkFjYS9lcFFBQTByNFFBTUo5b1hjNDlEakdHK2x6ZkRPRDd6SmFtRVptcnpmWXNFdE5OTTNhCldaSnJVVzFhQTcxQ0pNZDlPbkFSS3A1STZvTUl3bFZhWUpEZ2ZYVnpFNFVxWGcybTFkWFQ1bTVYUlUyLwpKcmNadFJ0TDVDNlhubExoeUhaK2U4cXhqY2NhMnhRQ2dST2ZPK0xET0YyWVFWSGM2Mk8yTTNqM2lyU0IKc1ZJd2hoVitPOE0ycGIzc0xnZUMvclRka2VkdGZxOTlyMFdOU3kwbkQxTXpZbHdRUmo4UTc3WVFqSXlECmxYUlJwS2xnck1MVWVWZGluQVYzM0tJWnc5c3BLRFVPRVdSWnRUSkpvL2d4MG4xK1o5eDdYOXBUaW85SwpaWGVLU1RXOUdpZlk4YzZGdWVLb3Z1L05CSm90amk4Nnp1UXZPYk1lOHNqVjVReW1hNkVNcDh5ZHROM2gKMGwxb1JTR3BSaDlUV0F5LzEwbjZKSjZLc3NwLzRpcVdPZDRWcThuaC9NdTJWcWtVc29XUmFRdU1CYm9QClFSWG1xajR4Y2hpNVl5M0FFY2JHa1RVMm9pUDRVZGQyNjFPcmowZzVwS0dqY1pPNWpBMk8vdWdiWWYvZgpaVFpVM2w1dkQzNlFZKzg0ekRBRUxLR2QrbW1zVTE4V21qRElwZnVpQkRCT0EyajFwVlJtbnRIdStXck0KWlBEOGJQaTVzdkczSlFoa2U4UTlqS1VUQXlRVld4T2VJVG4rSVkxRzg2ZWk4ZnpIYXh2QkczR1lBQWltCmg2N1M5aDVpRWZvOTlhTlFoRW1YSGJGRkdZQVFMTS9HV245ZXdYZ21mM096ZHBYTW5tcExFb2prdUFrRQpHOEVrMUdkQ0hreU92ZnpFSjlCbVRnTnpQc2hCRmlYY3kwK08rZ09Ob1BiSAo9WFlNVAotLS0tLUVORCBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCg==' | base64 -d | gpg --batch --import
+          echo 'ZGlmZiAtLWdpdCBhL2ludGVybmFsL2FwcC9tYWNoaW5lZC9wa2cvY29udHJvbGxlcnMvbmV0d29yay9vcGVyYXRvci9kaGNwNC5nbyBiL2ludGVybmFsL2FwcC9tYWNoaW5lZC9wa2cvY29udHJvbGxlcnMvbmV0d29yay9vcGVyYXRvci9kaGNwNC5nbwppbmRleCA0YzIyOTJkLi43MzAxNTFmIDEwMDY0NAotLS0gYS9pbnRlcm5hbC9hcHAvbWFjaGluZWQvcGtnL2NvbnRyb2xsZXJzL25ldHdvcmsvb3BlcmF0b3IvZGhjcDQuZ28KKysrIGIvaW50ZXJuYWwvYXBwL21hY2hpbmVkL3BrZy9jb250cm9sbGVycy9uZXR3b3JrL29wZXJhdG9yL2RoY3A0LmdvCkBAIC0xODYsNyArMTg2LDcgQEAgdHlwZSBkaGNwNFRpbWVycyBzdHJ1Y3QgewogfQogCiAvLyBJbnRlcnByZXQgc2VydmVyIHRpbWVycyByZWxhdGl2ZSB0byB0aGUgQUNLLCBldmVuIGlmIGFwcGx5aW5nIHRoZSBhZGRyZXNzIHRha2VzIHRpbWUuCi0vLyBBIHJlbmV3YWwgb3IgcmViaW5kIGNhbiBvbWl0IGJvdGggb3B0aW9ucyB3aXRob3V0IGNhbmNlbGxpbmcgbGVhc2UgZXhwaXJ5LgorLy8gQSByZW5ld2FsIG9yIHJlYmluZCBjYW4gb21pdCBib3RoIG9wdGlvbnMgd2l0aG91dCBjYW5jZWxpbmcgbGVhc2UgZXhwaXJ5LgogZnVuYyBkaGNwNExlYXNlVGltZXJzKGxlYXNlICpuY2xpZW50NC5MZWFzZSwgbGlmZXRpbWUgdGltZS5EdXJhdGlvbiwga2VlcEV4cGlyeSBib29sKSBkaGNwNFRpbWVycyB7CiAJdDEgOj0gbGVhc2UuQUNLLklQQWRkcmVzc1JlbmV3YWxUaW1lKDApCiAJdDIgOj0gbGVhc2UuQUNLLklQQWRkcmVzc1JlYmluZGluZ1RpbWUoMCkKQEAgLTIwMCw3ICsyMDAsMTEgQEAgZnVuYyBkaGNwNExlYXNlVGltZXJzKGxlYXNlICpuY2xpZW50NC5MZWFzZSwgbGlmZXRpbWUgdGltZS5EdXJhdGlvbiwga2VlcEV4cGlyeQogCQlyZXR1cm4gZGhjcDRUaW1lcnN7fQogCX0KIAotCWV4cGlyZXMgOj0gbGVhc2UuQ3JlYXRpb25UaW1lLkFkZChsaWZldGltZSkKKwlyZXR1cm4gZGhjcDRSZW5ld2FsVGltZXJzKGxlYXNlLkNyZWF0aW9uVGltZSwgbGlmZXRpbWUsIHQxLCB0MikKK30KKworZnVuYyBkaGNwNFJlbmV3YWxUaW1lcnMoc3RhcnQgdGltZS5UaW1lLCBsaWZldGltZSwgdDEsIHQyIHRpbWUuRHVyYXRpb24pIGRoY3A0VGltZXJzIHsKKwlleHBpcmVzIDo9IHN0YXJ0LkFkZChsaWZldGltZSkKIAlpZiBsaWZldGltZSA8PSBtaW5ESENQNFJlbmV3RHVyYXRpb24gewogCQkvLyBUaGVyZSBpcyBubyB0aW1lIHRvIHJlbmV3LiBCb3VuZCBib3RoIHRoZSByZWFkaW5lc3Mgd2FpdCBhbmQgdGhlCiAJCS8vIG5leHQgd2FrZXVwIGJ5IGV4cGlyeSwgZXZlbiBmb3IgYSBsZWFzZSBzaG9ydGVyIHRoYW4gdGhlIG1pbmltdW0uCkBAIC0yMjksOCArMjMzLDggQEAgZnVuYyBkaGNwNExlYXNlVGltZXJzKGxlYXNlICpuY2xpZW50NC5MZWFzZSwgbGlmZXRpbWUgdGltZS5EdXJhdGlvbiwga2VlcEV4cGlyeQogCX0KIAogCXJldHVybiBkaGNwNFRpbWVyc3sKLQkJcmVuZXc6ICAgbGVhc2UuQ3JlYXRpb25UaW1lLkFkZChtYXgodDEsIG1pbkRIQ1A0UmVuZXdEdXJhdGlvbikpLAotCQlyZWJpbmQ6ICBsZWFzZS5DcmVhdGlvblRpbWUuQWRkKHQyKSwKKwkJcmVuZXc6ICAgc3RhcnQuQWRkKG1heCh0MSwgbWluREhDUDRSZW5ld0R1cmF0aW9uKSksCisJCXJlYmluZDogIHN0YXJ0LkFkZCh0MiksCiAJCWV4cGlyZXM6IGV4cGlyZXMsCiAJfQogfQpAQCAtMjQ4LDYgKzI1Miw3IEBAIGZ1bmMgKGQgKkRIQ1A0KSBSdW4oY3R4IGNvbnRleHQuQ29udGV4dCwgbm90aWZ5Q2ggY2hhbjwtIHN0cnVjdHt9KSB7CiAJLy8gSWYgdGhlIERIQ1Agc2VydmVyIGRvZXNuJ3QgcHJvdmlkZSBhIGhvc3RuYW1lLCBvciBpZiB0aGUgaG9zdG5hbWUgaXMgb3ZlcnJpZGRlbiBlLmcuIHZpYSBtYWNoaW5lIGNvbmZpZy4KIAkvLyB3ZSdsbCByZXN0YXJ0IHRoZSBzZXF1ZW5jZSBhbmQgc2VuZCB0aGUgaG9zdG5hbWUuCiAJdmFyIGhvc3RuYW1lIG5ldHdvcmsuSG9zdG5hbWVTdGF0dXNTcGVjCisKIAl2YXIgdGltZXJzIGRoY3A0VGltZXJzCiAKIAlob3N0bmFtZVdhdGNoQ2gsIGVyciA6PSBkLnNldHVwSG9zdG5hbWVXYXRjaChjdHgpCkBAIC0yNjEsNiArMjY2LDcgQEAgZnVuYyAoZCAqREhDUDQpIFJ1bihjdHggY29udGV4dC5Db250ZXh0LCBub3RpZnlDaCBjaGFuPC0gc3RydWN0e30pIHsKIAkJaWYgIXRpbWVycy5leHBpcmVzLklzWmVybygpICYmICF0aW1lLk5vdygpLkJlZm9yZSh0aW1lcnMuZXhwaXJlcykgewogCQkJZC5sZWFzZSA9IG5pbAogCQkJZC5jbGVhckFkZHJlc3NDb25maWcoKQorCiAJCQl0aW1lcnMgPSBkaGNwNFRpbWVyc3t9CiAJCQlkaGNwU3RhcnRUaW1lID0gdGltZS5Ob3coKQogCQkJcmVuZXdJbnRlcnZhbCA9IG1pbkRIQ1A0UmVuZXdEdXJhdGlvbgpAQCAtMjcxLDYgKzI3Nyw3IEBAIGZ1bmMgKGQgKkRIQ1A0KSBSdW4oY3R4IGNvbnRleHQuQ29udGV4dCwgbm90aWZ5Q2ggY2hhbjwtIHN0cnVjdHt9KSB7CiAJCX0KIAogCQlkZWFkbGluZSA6PSB0aW1lcnMucmViaW5kCisKIAkJcmViaW5kIDo9ICFkZWFkbGluZS5Jc1plcm8oKSAmJiAhdGltZS5Ob3coKS5CZWZvcmUoZGVhZGxpbmUpCiAJCWlmIHJlYmluZCB8fCBkLmxlYXNlID09IG5pbCB7CiAJCQlkZWFkbGluZSA9IHRpbWVycy5leHBpcmVzCmRpZmYgLS1naXQgYS9pbnRlcm5hbC9hcHAvbWFjaGluZWQvcGtnL2NvbnRyb2xsZXJzL25ldHdvcmsvb3BlcmF0b3IvZGhjcDRfdGVzdC5nbyBiL2ludGVybmFsL2FwcC9tYWNoaW5lZC9wa2cvY29udHJvbGxlcnMvbmV0d29yay9vcGVyYXRvci9kaGNwNF90ZXN0LmdvCmluZGV4IDUyODhlMDkuLjBiYzNiMGUgMTAwNjQ0Ci0tLSBhL2ludGVybmFsL2FwcC9tYWNoaW5lZC9wa2cvY29udHJvbGxlcnMvbmV0d29yay9vcGVyYXRvci9kaGNwNF90ZXN0LmdvCisrKyBiL2ludGVybmFsL2FwcC9tYWNoaW5lZC9wa2cvY29udHJvbGxlcnMvbmV0d29yay9vcGVyYXRvci9kaGNwNF90ZXN0LmdvCkBAIC01LDYgKzUsNyBAQAogcGFja2FnZSBvcGVyYXRvcl90ZXN0CiAKIGltcG9ydCAoCisJImNtcCIKIAkiY29udGV4dCIKIAkibmV0IgogCSJuZXQvbmV0aXAiCkBAIC0xMzksMTcgKzE0MCwxMiBAQCBmdW5jIChzcnYgKmZha2VESENQU2VydmVyKSBoYW5kbGUocmVxICpkaGNwdjQuREhDUHY0KSAqZGhjcHY0LkRIQ1B2NCB7CiAJCW1vZHMgPSBhcHBlbmQobW9kcywgZGhjcHY0LldpdGhPcHRpb24oZGhjcHY0Lk9wdFJlYmluZGluZ1RpbWVWYWx1ZShzcnYudDIpKSkKIAl9CiAKLQlsZWFzZVRpbWUgOj0gc3J2LmxlYXNlVGltZQotCWlmIGxlYXNlVGltZSA9PSAwIHsKLQkJbGVhc2VUaW1lID0gMTAgKiB0aW1lLk1pbnV0ZQotCX0KLQogCXJlc3AsIGVyciA6PSBkaGNwdjQuTmV3UmVwbHlGcm9tUmVxdWVzdChyZXEsIGFwcGVuZCgKIAkJbW9kcywKIAkJZGhjcHY0LldpdGhTZXJ2ZXJJUChzZXJ2ZXJJRCksCiAJCWRoY3B2NC5XaXRoT3B0aW9uKGRoY3B2NC5PcHRTZXJ2ZXJJZGVudGlmaWVyKHNlcnZlcklEKSksCiAJCWRoY3B2NC5XaXRoT3B0aW9uKGRoY3B2NC5PcHRTdWJuZXRNYXNrKG5ldC5DSURSTWFzaygyNCwgMzIpKSksCi0JCWRoY3B2NC5XaXRoT3B0aW9uKGRoY3B2NC5PcHRJUEFkZHJlc3NMZWFzZVRpbWUobGVhc2VUaW1lKSksCisJCWRoY3B2NC5XaXRoT3B0aW9uKGRoY3B2NC5PcHRJUEFkZHJlc3NMZWFzZVRpbWUoY21wLk9yKHNydi5sZWFzZVRpbWUsIDEwKnRpbWUuTWludXRlKSkpLAogCQlkaGNwdjQuV2l0aFJvdXRlcihkaGNwU2VydmVySUQpLAogCSkuLi4pCiAJaWYgZXJyICE9IG5pbCB7CkBAIC0zMDcsNyArMzAzLDkgQEAgZnVuYyBUZXN0REhDUDRSZW5ld2FsVGltZXJzKHQgKnRlc3RpbmcuVCkgewogCQkJCV8sIG5vdGlmeUNoIDo9IHJ1bkRIQ1A0KHQsIHNydiwgIjE5Mi4xNjguNTAuMTAxLzI0IikKIAogCQkJCTwtbm90aWZ5Q2gKKwogCQkJCXN0YXJ0IDo9IHRpbWUuTm93KCkKKwogCQkJCTwtbm90aWZ5Q2gKIAkJCQlhc3NlcnQuRXF1YWwodCwgdGMud2FudCwgdGltZS5TaW5jZShzdGFydCkpCiAKQEAgLTMzMiw2ICszMzAsNyBAQCBmdW5jIFRlc3RESENQNFJlbmV3YWxXaXRoUGVuZGluZ0FkZHJlc3ModCAqdGVzdGluZy5UKSB7CiAJCV8sIG5vdGlmeUNoIDo9IHJ1bkRIQ1A0KHQsIHNydikKIAogCQk8LW5vdGlmeUNoCisKIAkJc3RhcnQgOj0gdGltZS5Ob3coKQogCiAJCS8vIE5vIHJlYWR5IGFkZHJlc3MgaXMgcHVibGlzaGVkLiBXYWl0aW5nIGZvciBpdCBtdXN0IG5vdCBwb3N0cG9uZSBUMS4KQEAgLTM0Nyw2ICszNDYsNyBAQCBmdW5jIFRlc3RESENQNFJlYmluZCh0ICp0ZXN0aW5nLlQpIHsKIAkJZCwgbm90aWZ5Q2ggOj0gcnVuREhDUDQodCwgc3J2LCAiMTkyLjE2OC41MC4xMDEvMjQiKQogCiAJCTwtbm90aWZ5Q2gKKwogCQlzdGFydCA6PSB0aW1lLk5vdygpCiAKIAkJLy8gUmVwbGllcyBmcm9tIGEgZGlmZmVyZW50IHNlcnZlciBhcmUgb25seSBhY2NlcHRhYmxlIG9uY2UgVDIgaGFzIGVsYXBzZWQuCkBAIC00MDQsNyArNDA0LDkgQEAgZnVuYyBUZXN0REhDUDRVcGRhdGVkTGVhc2VFeHBpcnkodCAqdGVzdGluZy5UKSB7CiAJCQkJZCwgbm90aWZ5Q2ggOj0gcnVuREhDUDQodCwgc3J2LCAiMTkyLjE2OC41MC4xMDEvMjQiKQogCiAJCQkJPC1ub3RpZnlDaAorCiAJCQkJc3RhcnQgOj0gdGltZS5Ob3coKQorCiAJCQkJc3J2LnNldExlYXNlKHRjLnNlcnZlciwgdGMubGVhc2UsIHRjLnQxLCB0Yy50MikKIAkJCQk8LW5vdGlmeUNoCiAJCQkJcmVxdWlyZS5FcXVhbCh0LCB0Yy5hY2tBdCwgdGltZS5TaW5jZShzdGFydCkpCkBAIC00NDEsNyArNDQzLDkgQEAgZnVuYyBUZXN0REhDUDRTaG9ydExlYXNlRXhwaXJ5KHQgKnRlc3RpbmcuVCkgewogCQkJCS8vIFdhaXRpbmcgZm9yIGFkZHJlc3MgcmVhZGluZXNzIG11c3Qgbm90IG91dGxpdmUgdGhpcyBzaG9ydCBsZWFzZS4KIAkJCQlkLCBub3RpZnlDaCA6PSBydW5ESENQNCh0LCBzcnYpCiAJCQkJPC1ub3RpZnlDaAorCiAJCQkJc3RhcnQgOj0gdGltZS5Ob3coKQorCiAJCQkJc3J2LnNldFNpbGVudCh0cnVlKQogCQkJCWFzc2VydERIQ1A0QWRkcmVzcyh0LCBkLCAiMTkyLjE2OC41MC4xMDEvMjQiKQogCkBAIC00NjQsNyArNDY4LDkgQEAgZnVuYyBUZXN0REhDUDRSZWJpbmROQUsodCAqdGVzdGluZy5UKSB7CiAJCWQsIG5vdGlmeUNoIDo9IHJ1bkRIQ1A0KHQsIHNydiwgIjE5Mi4xNjguNTAuMTAxLzI0IiwgIjE5Mi4xNjguNTAuMTUwLzI0IikKIAogCQk8LW5vdGlmeUNoCisKIAkJc3RhcnQgOj0gdGltZS5Ob3coKQorCiAJCXNydi5zZXRTaWxlbnQodHJ1ZSkKIAkJdGltZS5TbGVlcCgxMTAgKiB0aW1lLlNlY29uZCkKIAkJYXNzZXJ0REhDUDRBZGRyZXNzKHQsIGQsICIxOTIuMTY4LjUwLjEwMS8yNCIpCkBAIC01MDMsNiArNTA5LDcgQEAgZnVuYyBUZXN0REhDUDRSZWJpbmRFeHBpcnkodCAqdGVzdGluZy5UKSB7CiAJCWFzc2VydERIQ1A0QWRkcmVzcyh0LCBkLCAiMTkyLjE2OC41MC4xMDEvMjQiKQogCiAJCWJlZm9yZUV4cGlyeSA6PSB0aW1lLk5vdygpCisKIAkJPC1ub3RpZnlDaAogCQlhc3NlcnQuRXF1YWwodCwgdGltZS5TZWNvbmQsIHRpbWUuU2luY2UoYmVmb3JlRXhwaXJ5KSkKIAkJYXNzZXJ0LkVtcHR5KHQsIGQuQWRkcmVzc1NwZWNzKCkpCkBAIC02MDcsMTEgKzYxNCwxNCBAQCBmdW5jIFRlc3RESENQNEhvc3RuYW1lQ2hhbmdlTmVhckV4cGlyeSh0ICp0ZXN0aW5nLlQpIHsKIAkJc3J2IDo9ICZmYWtlREhDUFNlcnZlcntyZXNlcnZhdGlvbjogZGhjcEZpcnN0SVAsIHQxOiB0aW1lLk1pbnV0ZSwgdDI6IDIgKiB0aW1lLk1pbnV0ZX0KIAkJZCwgbm90aWZ5Q2gsIHN0IDo9IHJ1bkRIQ1A0V2l0aFN0YXRlKHQsIHNydiwgIjE5Mi4xNjguNTAuMTAxLzI0IikKIAkJPC1ub3RpZnlDaAorCiAJCXN0YXJ0IDo9IHRpbWUuTm93KCkKKwogCQlzcnYuc2V0U2lsZW50KHRydWUpCiAKIAkJLy8gQ29hbGVzY2luZyBob3N0bmFtZSBldmVudHMgbm9ybWFsbHkgdGFrZXMgYSBzZWNvbmQuCiAJCXRpbWUuU2xlZXAoMTAqdGltZS5NaW51dGUgLSA1MDAqdGltZS5NaWxsaXNlY29uZCkKKwogCQlzdGF0dXMgOj0gbmV0d29yay5OZXdIb3N0bmFtZVN0YXR1cyhuZXR3b3JrLk5hbWVzcGFjZU5hbWUsIG5ldHdvcmsuSG9zdG5hbWVJRCkKIAkJc3RhdHVzLlR5cGVkU3BlYygpLkhvc3RuYW1lID0gInJlbmFtZWQiCiAJCXJlcXVpcmUuTm9FcnJvcih0LCBzdC5DcmVhdGUodC5Db250ZXh0KCksIHN0YXR1cykpCkBAIC02MzMsNyArNjQzLDkgQEAgZnVuYyBUZXN0REhDUDRIb3N0bmFtZUNoYW5nZUtlZXBzTGVhc2VFeHBpcnkodCAqdGVzdGluZy5UKSB7CiAJCWQsIG5vdGlmeUNoLCBzdCA6PSBydW5ESENQNFdpdGhTdGF0ZSh0LCBzcnYsICIxOTIuMTY4LjUwLjEwMS8yNCIpCiAKIAkJPC1ub3RpZnlDaAorCiAJCXN0YXJ0IDo9IHRpbWUuTm93KCkKKwogCQlhc3NlcnRESENQNEFkZHJlc3ModCwgZCwgIjE5Mi4xNjguNTAuMTAxLzI0IikKIAogCQkvLyBUaGUgc2VydmVyIHN0b3BzIGFuc3dlcmluZywgYW5kIHRoZSBob3N0bmFtZSBjaGFuZ2VzIDEwcyBpbnRvCg==' | base64 -d | git apply --index -
+          git diff --cached --check
+          test "$(git write-tree)" = 897695610207cd077b9e9156f99d4140bc774656
+          last=$(echo 'dHJlZSA4OTc2OTU2MTAyMDdjZDA3N2I5ZTkxNTZmOTlkNDE0MGJjNzc0NjU2CnBhcmVudCAxNzIyOGQ0NWVlNjFlZGY3NWUyNzgwNGJkOTVlNWM5ZjUxYTBjM2E1CmF1dGhvciBDbG9yaXMgTGluIDwxNTE0NzkwMDUrY2xvcmlzLWxpbkB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTg2NDk3MjAgKzA4MDAKY29tbWl0dGVyIENsb3JpcyBMaW4gPDE1MTQ3OTAwNStjbG9yaXMtbGluQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5ODY0OTcyMCArMDgwMApncGdzaWcgLS0tLS1CRUdJTiBQR1AgU0lHTkFUVVJFLS0tLS0KIAogd3NHNUJBQUJDZ0J0QllKck5UZDRDUkRjZDdmQWNhL2VwVVVVQUFBQUFBQWNBQ0J6WVd4MFFHNXZkR0YwCiBhVzl1Y3k1dmNHVnVjR2R3YW5NdWIzSm5LWGpJMzZyU2RicHZSdS83bm03dEUzYVZ1OENmV2JnbnFJeE0KIFdYcWJReEFXSVFSbGtrejI0K0JNWTNOMWdMSGNkN2ZBY2EvZXBRQUFjMFlQL2lEdmh5RktQaXBYVEFyawogcXJIOFd2bngvTlVUa3NJRlVJSmtIc3dQbmY2cjRmTjVJdnBXN044MDNRWXNlR1dzVDR6NHNlNTBtM1ZMCiBiaXk1MWRWOStOZWlDNFBMNHNhSHh5eGZqNFcvQ1RNb3RSSXoxS0dsOTNyQ3RMRW5YSlUvTUJUVDdzZTMKIDJwQ2MxSmxxUXoybUUrczZpd1pvNU93YmtEZDZqdDFXeTlmc2liYzFLbUMwVkt5dGdQSUtkdmxrS015QwogaWZaTE9PdVczVjFnWjFOeFl2R3Y1WUtVNVRONnFtNDlpSlcxUThVWmNucXhlMTJNSTRsc1JvVHltenJDCiBMTDlpYjJNNmNjUitZQ2tEenB6QVJRYUM4TGlvUVZKaDlkMzNKY2h3cE0zcEJLeVMzYzA3ZFgxY0thcFoKIGxZNzNVMUdNWjd0bmhsWUZ1T0pqRzVibFRRRkNGOUxjOGNuWEJaNDljRXM2eWZ6bE5hMXVpb3ZxUlFReAogUmVIK0RVK2tCWkFqVExDSVJORWxVbytvV2diVEkxMGZjbWk5Um54Tkg4SmM2ekJpcFNQMktwUkZsc2hUCiBUelJRZnVTaDQzbXhYVXYyV3FYRmEvbFo2TXI3eU9aQTdlS0k2MmI0NG1Nblc0TnRXUVJ6SDVMbVdUNjAKIFNnWUpKTElDczFrNDRiQmpucnNwK3pDZWo5YmtDN1FmY2dPZGVvTzE1TWxsd3BMM2p0NTZYalZkcWNTNAogMGhTWU1KWHloazNLUGpyanNlL2gvSC9qOVBBWWhLSTNrdjN2Q0NiaERBTFk3dCszcFJXVzRHRGkwcTNYCiAyL25IOWtXQUxKODFzMDdCOUhMMHA4bitvZFZvVWFzNG9qVUZOZGJrdzBXbkd6WEVBVXJoTzNYaXZaMmsKIExwTHgvd1pYCiA9eWt3WQogLS0tLS1FTkQgUEdQIFNJR05BVFVSRS0tLS0tCgpyZWZhY3Rvcjogc2ltcGxpZnkgREhDUHY0IHJlbmV3YWwgc2NoZWR1bGluZwoKU2VwYXJhdGUgdmFsaWRhdGlvbiBvZiBsZWFzZSBvcHRpb25zIGZyb20gdGhlIGNhbGN1bGF0aW9uIG9mIHJlbmV3YWwKZGVhZGxpbmVzLiBTaW1wbGlmeSB0aGUgdGVzdCBzZXJ2ZXIgZGVmYXVsdCBhbmQgZml4IGxpbnQgd2FybmluZ3MKd2l0aG91dCBjaGFuZ2luZyB0aGUgdGltZXIgYmVoYXZpb3IuCgpTaWduZWQtb2ZmLWJ5OiBDbG9yaXMgTGluIDwxNTE0NzkwMDUrY2xvcmlzLWxpbkB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+Cg==' | base64 -d | git hash-object -w -t commit --stdin)
+          test "$last" = 782c5a0ad5bff6043b899c5eff21e2de70d04fde
+          test "$(git rev-parse "$last^")" = "$(git rev-parse HEAD)"
+          test "$(git rev-parse "$last^{tree}")" = "$(git write-tree)"
+          git verify-commit "$last"
+          test "$(git show -s --format=%GF "$last")" = 65924CF6E3E04C63737580B1DC77B7C071AFDEA5
+          git show -s --format=%B "$last" | grep -Fx 'Signed-off-by: Cloris Lin <151479005+cloris-lin@users.noreply.github.com>'
+          git push origin "$last:refs/heads/fix/dhcpv4-renew-rebind-15420"
+  check:
+    needs: publish
+    if: github.repository == 'cloris-lin/talos'
+    name: make ${{ matrix.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [fmt, docs, conformance, lint, unit-tests]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 782c5a0ad5bff6043b899c5eff21e2de70d04fde
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check revision and set up builder
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "782c5a0ad5bff6043b899c5eff21e2de70d04fde"
+          git log -1 --oneline
+          git switch -c local-dhcp-test
+          git branch --track main origin/main || git show-ref --verify refs/heads/main
+          if [ "$TARGET" = docs ] || [ "$TARGET" = unit-tests ] || [ "$TARGET" = lint ]; then
+            tag=$(git show HEAD:pkg/machinery/gendata/data/tag)
+            test "$tag" = "v1.16.0-alpha.0"
+            git fetch --no-tags https://github.com/siderolabs/talos.git "refs/tags/$tag:refs/tags/$tag"
+            test "$(git rev-parse "$tag^{}")" = "88a74ecb3a85a105b670854ca3c70f1c618b35f5"
+            git merge-base --is-ancestor "$tag^{}" HEAD
+            test "$(git describe --tags --abbrev=0 --match 'v[0-9]*')" = "$tag"
+            git describe --tags --match 'v[0-9]*'
+          fi
+          df -h /
+          docker version
+          if [ "$TARGET" = conformance ]; then exit 0; fi
+          if [ "$TARGET" = unit-tests ]; then
+            docker buildx create --driver docker-container --name talos --buildkitd-flags '--allow-insecure-entitlement security.insecure' --use
+          else
+            docker buildx create --driver docker-container --name talos --use
+          fi
+          docker buildx inspect --bootstrap
+      - name: Run official target
+        id: run
+        env:
+          TARGET: ${{ matrix.target }}
+          PROGRESS: plain
+          UNITTEST_PARALLELISM: '3'
+        run: |
+          set -euo pipefail
+          if [ "$TARGET" = conformance ]; then
+            script -qec 'make conformance' /dev/null
+          else
+            make "$TARGET"
+          fi
+      - name: Check generated files
+        if: matrix.target == 'fmt' || matrix.target == 'docs'
+        run: |
+          git status --short
+          git diff --stat
+          git diff -- website/content/v1.16/reference/cli.md
+          test -z "$(git status --porcelain)"
