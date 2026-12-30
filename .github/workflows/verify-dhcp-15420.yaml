@@ -1,0 +1,60 @@
+name: Talos DHCP checks 03abf771
+on:
+  push:
+    branches:
+      - verify/talos-15420-03abf771
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'cloris-lin/talos'
+    name: make ${{ matrix.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [fmt, docs, conformance, lint, unit-tests]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 03abf771403bd4a166e42c327610efc5c32d5c97
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check revision and set up builder
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "03abf771403bd4a166e42c327610efc5c32d5c97"
+          git log -1 --oneline
+          git switch -c local-dhcp-test
+          git branch --track main origin/main || git show-ref --verify refs/heads/main
+          df -h /
+          docker version
+          if [ "$TARGET" = conformance ]; then exit 0; fi
+          if [ "$TARGET" = unit-tests ]; then
+            docker buildx create --driver docker-container --name talos --buildkitd-flags '--allow-insecure-entitlement security.insecure' --use
+          else
+            docker buildx create --driver docker-container --name talos --use
+          fi
+          docker buildx inspect --bootstrap
+      - name: Run official target
+        id: run
+        env:
+          TARGET: ${{ matrix.target }}
+          PROGRESS: plain
+          UNITTEST_PARALLELISM: '3'
+        run: |
+          set -euo pipefail
+          if [ "$TARGET" = conformance ]; then
+            script -qec 'make conformance' /dev/null
+          else
+            make "$TARGET"
+          fi
+      - name: Check generated files
+        if: matrix.target == 'fmt' || matrix.target == 'docs'
+        run: |
+          git status --short
+          git diff --stat
+          test -z "$(git status --porcelain)"
